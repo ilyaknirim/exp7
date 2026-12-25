@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>😩 Робот-нытик: 7 шагов от писка до полноценного ворчания</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+            background: #eef2f7;
+            color: #1a2530;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            line-height: 1.6;
+        }
+        h1 {
+            background: #263238;
+            color: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 8px 0 #0f161a;
+            font-weight: 600;
+            border-left: 12px solid #ce93d8;
+            text-align: center;
+        }
+        h2 {
+            background: #37474f;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            margin-top: 45px;
+            font-weight: 500;
+            border-bottom: 4px solid #ce93d8;
+            display: inline-block;
+        }
+        h3 {
+            color: #263238;
+            font-weight: 600;
+            border-left: 6px solid #ce93d8;
+            padding-left: 18px;
+            margin: 30px 0 20px;
+        }
+        .exp {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            border: 1px solid #cfd8dc;
+        }
+        .scheme-box {
+            background: #f3e5f5;
+            border: 2px solid #ce93d8;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: #263238;
+            border-left: 8px solid #263238;
+        }
+        .code-block {
+            background: #1c262b;
+            color: #f3e5f5;
+            padding: 22px;
+            border-radius: 14px;
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-size: 15px;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            text-align: left;
+            margin: 25px 0;
+            border-left: 8px solid #ce93d8;
+        }
+        .fact {
+            background: #f3e5f5;
+            border-left: 8px solid #263238;
+            border-radius: 12px;
+            padding: 18px 25px;
+            margin: 20px 0;
+            font-size: 1.05em;
+        }
+        .warning {
+            background: #fff3e0;
+            border-left: 8px solid #ef6c00;
+            border-radius: 12px;
+            padding: 18px 25px;
+            margin: 20px 0;
+        }
+        .pin-reference {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            background: #263238;
+            color: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin: 30px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+        }
+        td, th {
+            border: 1px solid #cfd8dc;
+            padding: 14px;
+            text-align: left;
+        }
+        th {
+            background: #37474f;
+            color: white;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-left: 6px solid #ce93d8;
+            padding: 18px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+<h1>😩 РОБОТ-НЫТИК · 7 ШАГОВ ОТ ПИСКА ДО ПОЛНОЦЕННОГО ВОРЧАНИЯ</h1>
+
+<p style="font-size: 1.3em; background: white; padding: 20px; border-radius: 12px; border-left: 12px solid #ce93d8;">
+    Этот робот ничего не умеет, кроме одного — <strong>ныть</strong>. Он жалуется на свет, на скуку, на то, что его не гладят, на низкий заряд батарейки и на несправедливость мира. Но за этим юмором — серьёзная инженерия: конечный автомат настроения, случайные фразы, работа с LCD, кнопкой и датчиком света. Сделаем самого ворчливого робота в классе!
+</p>
+
+<!-- ============== ЧТО ПОНАДОБИТСЯ ============== -->
+<h2>🧰 Что понадобится</h2>
+<div class="exp">
+    <table>
+        <tr><th>Компонент</th><th>Зачем</th><th>Примечание</th></tr>
+        <tr><td>🧠 Arduino Uno / Nano</td><td>Мозг нытика</td><td>Nano компактнее</td></tr>
+        <tr><td>📟 LCD 16×2 I2C</td><td>Показывает жалобы</td><td>Адрес 0x27 или 0x3F</td></tr>
+        <tr><td>🔊 Пьезо-пищалка</td><td>Издаёт жалобные звуки</td><td>Или зуммер</td></tr>
+        <tr><td>🔘 Кнопка</td><td>«Пожалеть» робота</td><td>INPUT_PULLUP</td></tr>
+        <tr><td>🌗 Фоторезистор + 10 кОм</td><td>Жалуется на свет/темноту</td><td>Делитель напряжения</td></tr>
+        <tr><td>💡 RGB-светодиод</td><td>Цвет настроения</td><td>3 × 220Ω</td></tr>
+        <tr><td>📦 Корпус</td><td>Чтобы было кого жалеть</td><td>Коробка с «глазами»</td></tr>
+    </table>
+</div>
+
+<!-- ============== СХЕМА ПОДКЛЮЧЕНИЯ ============== -->
+<div class="pin-reference">
+    <div style="grid-column: 1/-1; margin-bottom: 15px; text-align: center;">
+        <span style="background: #ce93d8; color: #263238; padding: 12px 30px; border-radius: 40px; font-weight: 700; font-size: 1.2em;">🔌 БАЗОВОЕ ПОДКЛЮЧЕНИЕ</span>
+    </div>
+    <div><span style="background: #d32f2f; color: white; padding: 5px 12px; border-radius: 20px;">LCD I2C</span> → VCC 5V, GND, SDA A4, SCL A5</div>
+    <div><span style="background: #1565c0; color: white; padding: 5px 12px; border-radius: 20px;">Пищалка</span> → D8 и GND</div>
+    <div><span style="background: #2e7d32; color: white; padding: 5px 12px; border-radius: 20px;">Кнопка «пожалеть»</span> → D2 и GND</div>
+    <div><span style="background: #ffb300; color: black; padding: 5px 12px; border-radius: 20px;">Фоторезистор</span> → 5V → A0 → 10кОм → GND</div>
+    <div><span style="background: #8e24aa; color: white; padding: 5px 12px; border-radius: 20px;">RGB</span> → R D9, G D10, B D11 (через 220Ω), катод GND</div>
+    <div style="grid-column: 1/-1; margin-top: 20px; background: #0f161a; padding: 20px; border-radius: 12px;">
+        <strong>⚠️ ВАЖНО:</strong> LCD I2C — 4 провода (VCC, GND, SDA, SCL). Если дисплей не работает — проверь адрес: <code>0x27</code> или <code>0x3F</code>. Кнопка «пожалеть» — с <code>INPUT_PULLUP</code>, нажатие = LOW. Фоторезистор — делитель: чем ярче, тем больше значение на A0.
+    </div>
+</div>
+
+<!-- ============== ЭТАП 1 ============== -->
+<h2>📌 ЭТАП 1 · ПЕРВЫЙ ПИСК — РОБОТ ПРОСЫПАЕТСЯ</h2>
+<div class="exp">
+    <h3>🔊 Пищалка · tone() · «Ы-ы-ы»</h3>
+
+    <div class="scheme-box">
+        <strong>🔧 ЧТО ДЕЛАЕМ:</strong> учим робота издавать жалобный звук<br>
+        <p style="margin-top: 15px;">Пока это просто писк. Но если менять частоту и длительность — получится «нытьё»: протяжное «ы-ы-ы» или короткое «ой». Это первый шаг к характеру.</p>
+    </div>
+
+    <div class="code-block">
+// ЭТАП 1: Первый писк
+// Учимся издавать жалобные звуки
+
+#define BUZZER 8
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Робот проснулся. Уже недоволен.");
+}
+
+void loop() {
+  // Протяжное "ы-ы-ы" — плавное падение частоты
+  for (int freq = 800; freq &gt; 300; freq -= 10) {
+    tone(BUZZER, freq, 20);
+    delay(20);
+  }
+  noTone(BUZZER);
+
+  delay(1000);
+
+  // Короткое "ой!"
+  tone(BUZZER, 1200, 80);
+  delay(100);
+  noTone(BUZZER);
+
+  delay(2000);
+}
+    </div>
+
+    <div class="fact">
+        🔊 <strong>КАК СДЕЛАТЬ «НЫТЬЁ»:</strong> Протяжное «ы-ы-ы» — это плавное падение частоты от 800 до 300 Гц. Короткое «ой» — резкий писк на 1200 Гц. «Вздох» — медленное падение от 400 до 200 Гц. Экспериментируй с частотами — у каждого звука свой характер.
+    </div>
+
+    <div class="fact">
+        😩 <strong>ПОЧЕМУ ЭТО СМЕШНО:</strong> Человек узнаёт эмоции по интонации. Падающая частота — «грусть», резкий скачок — «испуг», ровный гул — «скука». Робот без лица, но с пищалкой уже «жалуется». Это называется «аффективная инженерия» — проектирование эмоций.
+    </div>
+</div>
+
+<!-- ============== ЭТАП 2 ============== -->
+<h2>📌 ЭТАП 2 · LCD — РОБОТ УЧИТСЯ ГОВОРИТЬ</h2>
+<div class="exp">
+    <h3>📟 Текст на экране · Случайные фразы</h3>
+
+    <div class="scheme-box">
+        <strong>🔧 ЧТО ДЕЛАЕМ:</strong> подключаем дисплей и учим робота писать жалобы<br>
+        <p style="margin-top: 15px;">LCD 16×2 — это два ряда по 16 символов. Робот будет выводить на него фразы: «Мне скучно», «Погладь меня», «Опять работа». Фразы выбираются случайно — чтобы не повторяться.</p>
+    </div>
+
+    <div class="code-block">
+// ЭТАП 2: Робот пишет жалобы на LCD
+// Случайные фразы каждые 3 секунды
+
+#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+const char* phrases[] = {
+  "Мне скучно...",
+  "Погладь меня!",
+  "Опять работа?",
+  "Я устал...",
+  "Хочу спать...",
+  "Ты меня игноришь",
+  "Где моя батарейка?",
+  "Всё не так..."
+};
+
+const int PHRASE_COUNT = 8;
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  randomSeed(analogRead(A0));   // шум для случайности
+  Serial.begin(9600);
+}
+
+void loop() {
+  int idx = random(PHRASE_COUNT);
+
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("(^._.^)");
+  lcd.setCursor(0, 1);
+  lcd.print(phrases[idx]);
+
+  Serial.println(phrases[idx]);
+  delay(3000);
+}
+    </div>
+
+    <div class="fact">
+        🎭 <strong>ЗАЧЕМ СЛУЧАЙНОСТЬ:</strong> Если робот повторяет одну фразу — это скучно. Если фразы меняются — кажется, что у него «настроение». <code>random()</code> выбирает случайную фразу. <code>randomSeed(analogRead(A0))</code> — «перемешивает» генератор случайных чисел, чтобы последовательность не была одинаковой при каждом включении.
+    </div>
+
+    <div class="fact">
+        😼 <strong>СИМВОЛЫ НА LCD:</strong> На LCD можно рисовать простые «мордочки»: <code>(^._.^)</code> — довольный, <code>(>_<)</code> — недовольный, <code>(T_T)</code> — плачущий. Стандартный знакогенератор LCD поддерживает ASCII-символы. Для нестандартных (например, сердечка) можно создать свой символ через <code>lcd.createChar()</code>.
+    </div>
+</div>
+
+<!-- ============== ЭТАП 3 ============== -->
+<h2>📌 ЭТАП 3 · КНОПКА «ПОЖАЛЕТЬ» — РОБОТ РАДУЕТСЯ</h2>
+<div class="exp">
+    <h3>🔘 Кнопка · Реакция · «Спасибо!»</h3>
+
+    <div class="scheme-box">
+        <strong>🔧 ЧТО ДЕЛАЕМ:</strong> добавляем кнопку, которая «жалеет» робота<br>
+        <p style="margin-top: 15px;">Нажал кнопку — робот на время перестаёт ныть и говорит «Спасибо!». Это учит работе с кнопкой и «положительному подкреплению» — как в дрессировке.</p>
+    </div>
+
+    <div class="code-block">
+// ЭТАП 3: Кнопка "пожалеть"
+// Нажал — робот радуется на 3 секунды
+
+#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+#define BUZZER 8
+#define BUTTON 2
+
+unsigned long happyUntil = 0;
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  pinMode(BUZZER, OUTPUT);
+  pinMode(BUTTON, INPUT_PULLUP);
+  randomSeed(analogRead(A0));
+  Serial.begin(9600);
+}
+
+void loop() {
+  // Проверяем кнопку
+  if (digitalRead(BUTTON) == LOW) {
+    happyUntil = millis() + 3000;   // 3 секунды счастья
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("(^_^)");
+    lcd.setCursor(0, 1);
+    lcd.print("Спасибо!");
+    tone(BUZZER, 1500, 100);
+    delay(150);
+    tone(BUZZER, 2000, 100);
+    delay(300);
+    noTone(BUZZER);
+  }
+
+  if (millis() &lt; happyUntil) {
+    // Робот счастлив — ничего не делает
+    return;
+  }
+
+  // Снова ноет
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("(>_<)");
+  lcd.setCursor(0, 1);
+  lcd.print("Мне скучно...");
+
+  // Жалобный писк
+  tone(BUZZER, 400, 200);
+  delay(200);
+  noTone(BUZZER);
+
+  delay(2000);
+}
+    </div>
+
+    <div class="fact">
+        🧠 <strong>ПОЧЕМУ ЭТО РАБОТАЕТ:</strong> Кнопка даёт роботу «обратную связь»: «тебя пожалели». Это как в жизни: если человека игнорировать — он ноет, если пожалеть — успокаивается. Робот просто следует правилу: «нажали → 3 секунды счастья». Но выглядит как характер.
+    </div>
+
+    <div class="fact">
+        ⏱️ <strong>ЗАЧЕМ millis():</strong> <code>happyUntil = millis() + 3000</code> — запоминаем момент, когда счастье закончится. Пока <code>millis() &lt; happyUntil</code> — робот счастлив. Это таймер без <code>delay()</code>: робот не «замирает», а продолжает реагировать на кнопку. Если нажать ещё раз — счастье продлится.
+    </div>
+</div>
+
+<!-- ============== ЭТАП 4 ============== -->
+<h2>📌 ЭТАП 4 · ДАТЧИК СВЕТА — РОБОТ ЖАЛУЕТСЯ НА ЯРКОСТЬ</h2>
+<div class="exp">
+    <h3>🌗 Фоторезистор · «Слишком ярко» / «Слишком темно»</h3>
+
+    <div class="scheme-box">
+        <strong>🔧 ЧТО ДЕЛАЕМ:</strong> добавляем фоторезистор<br>
+        <p style="margin-top: 15px;">Робот жалуется на освещение: «Слишком ярко!» или «Темно, как в пещере». Это учит работе с аналоговым датчиком и порогами.</p>
+    </div>
+
+    <div class="code-block">
+// ЭТАП 4: Робот жалуется на свет
+// Фоторезистор: слишком ярко / слишком темно / нормально
+
+#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+#define LIGHT_PIN A0
+#define BUZZER 8
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  pinMode(BUZZER, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int light = analogRead(LIGHT_PIN);
+
+  lcd.clear();
+  lcd.setCursor(0, 0);
+
+  if (light &lt; 300) {
+    lcd.print("(T_T)");
+    lcd.setCursor(0, 1);
+    lcd.print("Темно! Страшно");
+    tone(BUZZER, 300, 300);
+  }
+  else if (light &gt; 800) {
+    lcd.print("(>_<)");
+    lcd.setCursor(0, 1);
+    lcd.print("Ярко! Глаза болят");
+    tone(BUZZER, 900, 200);
+  }
+  else {
+    lcd.print("(-_-)");
+    lcd.setCursor(0, 1);
+    lcd.print("Нормально... но скучно");
+  }
+
+  delay(2000);
+  noTone(BUZZER);
+}
+    </div>
+
+    <div class="fact">
+        🌗 <strong>КАК КАЛИБРОВАТЬ:</strong> Закрой фоторезистор рукой — значение упадёт (темно). Посвети фонариком — вырастет (ярко). Запиши значения и выбери пороги. В комнате обычно 400–600, на солнце — 800–1000, в тени — 100–300.
+    </div>
+
+    <div class="fact">
+        😩 <strong>ПОЧЕМУ ЭТО СМЕШНО:</strong> Робот жалуется на то, на что человек не жалуется — на свет. Но по сути он прав: фоторезистор действительно «слепнет» на солнце и «не видит» в темноте. Робот просто говорит об этом вслух.
+    </div>
+</div>
+
+<!-- ============== ЭТАП 5 ============== -->
+<h2>📌 ЭТАП 5 · НАСТРОЕНИЕ — ЦВЕТ И ХАРАКТЕР</h2>
+<div class="exp">
+    <h3>🌈 RGB · Настроение · «Шкала нытья»</h3>
+
+    <div class="scheme-box">
+        <strong>🔧 ЧТО ДЕЛАЕМ:</strong> добавляем «настроение»<br>
+        <p style="margin-top: 15px;">У робота есть шкала настроения от 0 до 100. Если его жалеют — настроение растёт. Если игнорируют — падает. Цвет RGB показывает настроение: зелёный — хорошо, жёлтый — так себе, красный — всё плохо.</p>
+    </div>
+
+    <div class="code-block">
+// ЭТАП 5: Настроение и цвет
+// Настроение падает со временем, растёт от кнопки
+
+#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+#define BUTTON 2
+#define RED    9
+#define GREEN  10
+#define BLUE   11
+
+int mood = 50;                  // 0..100
+unsigned long lastMoodChange = 0;
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  pinMode(BUTTON, INPUT_PULLUP);
+  pinMode(RED, OUTPUT);
+  pinMode(GREEN, OUTPUT);
+  pinMode(BLUE, OUTPUT);
+  lastMoodChange = millis();
+}
+
+void loop() {
+  // Настроение падает на 1 каждые 2 секунды
+  if (millis() - lastMoodChange &gt; 2000) {
+    if (mood &gt; 0) mood--;
+    lastMoodChange = millis();
+  }
+
+  // Кнопка "пожалеть" поднимает настроение на 20
+  if (digitalRead(BUTTON) == LOW) {
+    mood = min(100, mood + 20);
+    delay(300);
+  }
+
+  // Цвет по настроению
+  if (mood &gt; 70) {
+    analogWrite(RED, 0);   analogWrite(GREEN, 255); analogWrite(BLUE, 0);
+  } else if (mood &gt; 30) {
+    analogWrite(RED, 255); analogWrite(GREEN, 255); analogWrite(BLUE, 0);
+  } else {
+    analogWrite(RED, 255); analogWrite(GREEN, 0);   analogWrite(BLUE, 0);
+  }
+
+  // Экран
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Настроение: ");
+  lcd.print(mood);
+  lcd.setCursor(0, 1);
+
+  if (mood &gt; 70)      lcd.print("(^_^) Я счастлив!");
+  else if (mood &gt; 30) lcd.print("(-_-) Так себе...");
+  else                lcd.print("(T_T) Всё плохо");
+
+  delay(200);
+}
+    </div>
+
+    <div class="fact">
+        📉 <strong>ПОЧЕМУ ПАДАЕТ:</strong> Настроение падает на 1 каждые 2 секунды — робот «скучает». Если его не жалеют, через 100 секунд настроение станет 0 — «всё плохо». Кнопка поднимает на 20. Это простая модель «эмоционального состояния», но она уже даёт характер.
+    </div>
+
+    <div class="fact">
+        🌈 <strong>ЦВЕТ КАК ЭМОЦИЯ:</strong> Зелёный — «всё хорошо», жёлтый — «так себе», красный — «плохо». Это универсальный язык: светофор, индикаторы, интерфейсы. Робот без лица, но цветом показывает настроение. Попробуй добавить синий — «грусть».
+    </div>
+</div>
+
+<!-- ============== ЭТАП 6 ============== -->
+<h2>📌 ЭТАП 6 · КОНЕЧНЫЙ АВТОМАТ НАСТРОЕНИЯ</h2>
+<div class="exp">
+    <h3>🔧 HAPPY · NEUTRAL · SAD · OFFENDED</h3>
+
+    <div class="scheme-box">
+        <strong>🔧 ЧТО ДЕЛАЕМ:</strong> заменяем «если-то» на автомат<br>
+        <p style="margin-top: 15px;">У робота есть состояния: «счастлив», «нейтрально», «грустно», «обижен». Переходы по событиям: пожалели → счастлив; долго игнорировали → обижен; стало темно → грустно. Это уже полноценный характер.</p>
+    </div>
+
+    <div class="code-block">
+// ЭТАП 6: Конечный автомат настроения
+// Состояния: HAPPY, NEUTRAL, SAD, OFFENDED
+// Переходы по событиям: кнопка, время, свет
+
+#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+#define BUTTON 2
+#define BUZZER 8
+#define LIGHT_PIN A0
+
+enum Mood { HAPPY, NEUTRAL, SAD, OFFENDED };
+Mood mood = NEUTRAL;
+unsigned long moodStart = 0;
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  pinMode(BUTTON, INPUT_PULLUP);
+  pinMode(BUZZER, OUTPUT);
+  Serial.begin(9600);
+  moodStart = millis();
+}
+
+void loop() {
+  unsigned long elapsed = millis() - moodStart;
+
+  // Кнопка "пожалеть" — всегда в HAPPY
+  if (digitalRead(BUTTON) == LOW) {
+    enter(HAPPY);
+    delay(300);
+  }
+
+  // Слишком долго игнорируют — обижается
+  if (mood != OFFENDED &amp;&amp; elapsed &gt; 15000) {
+    enter(OFFENDED);
+  }
+
+  // Рендер состояния
+  lcd.clear();
+  lcd.setCursor(0, 0);
+
+  switch (mood) {
+    case HAPPY:
+      lcd.print("(^_^)");
+      lcd.setCursor(0, 1);
+      lcd.print("Спасибо тебе!");
+      tone(BUZZER, 1500, 50);
+      break;
+
+    case NEUTRAL:
+      lcd.print("(-_-)");
+      lcd.setCursor(0, 1);
+      lcd.print("Нормально...");
+      break;
+
+    case SAD:
+      lcd.print("(T_T)");
+      lcd.setCursor(0, 1);
+      lcd.print("Мне грустно...");
+      tone(BUZZER, 400, 200);
+      break;
+
+    case OFFENDED:
+      lcd.print("(>_<)");
+      lcd.setCursor(0, 1);
+      lcd.print("Ты меня забыл!");
+      tone(BUZZER, 200, 400);
+      break;
+  }
+
+  delay(500);
+  noTone(BUZZER);
+}
+
+void enter(Mood m) {
+  mood = m;
+  moodStart = millis();
+  Serial.print("Настроение: ");
+  Serial.println(m);
+}
+    </div>
+
+    <div class="fact">
+        🧠 <strong>ЧТО ТАКОЕ СОСТОЯНИЯ:</strong> HAPPY — робота пожалели, он рад. NEUTRAL — всё нормально. SAD — стало темно или скучно. OFFENDED — его долго игнорировали. Переходы: кнопка → HAPPY; 15 секунд без внимания → OFFENDED. Это основа характера.
+    </div>
+
+    <div class="fact">
+        ⏱️ <strong>ЗАЧЕМ moodStart:</strong> Мы запоминаем, когда вошли в состояние, и сравниваем с текущим временем. Если в OFFENDED прошло 15 секунд — робот «обижается». Это таймер без <code>delay()</code>: робот не «замирает», а продолжает реагировать на кнопку.
+    </div>
+</div>
+
+<!-- ============== ЭТАП 7 ============== -->
+<h2>📌 ЭТАП 7 · ПОЛНОЦЕННЫЙ НЫТИК — ВСЁ ВМЕСТЕ</h2>
+<div class="exp">
+    <h3>🔧 Случайные жалобы · Настроение · Свет · Кнопка</h3>
+
+    <div class="scheme-box">
+        <strong>🔧 ЧТО ДЕЛАЕМ:</strong> собираем всё в одного робота<br>
+        <p style="margin-top: 15px;">Итоговый робот: жалуется на свет, на скуку, на то, что его не гладят. Настроение падает со временем. Кнопка «пожалеть» поднимает настроение. Цвет RGB показывает состояние. LCD пишет жалобы. Пищалка издаёт жалобные звуки. Это самый ворчливый робот в классе!</p>
+    </div>
+
+    <div class="code-block">
+// ЭТАП 7: Полноценный робот-нытик
+// Всё вместе: свет, кнопка, настроение, LCD, пищалка, RGB
+
+#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+#define BUTTON 2
+#define BUZZER 8
+#define LIGHT_PIN A0
+#define RED    9
+#define GREEN  10
+#define BLUE   11
+
+int mood = 50;
+unsigned long lastMoodChange = 0;
+unsigned long lastPhrase = 0;
+
+const char* phrases[] = {
+  "Мне скучно...",
+  "Погладь меня!",
+  "Опять работа?",
+  "Я устал...",
+  "Хочу спать...",
+  "Ты меня игноришь",
+  "Где батарейка?",
+  "Всё не так..."
+};
+const int PHRASE_COUNT = 8;
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  pinMode(BUTTON, INPUT_PULLUP);
+  pinMode(BUZZER, OUTPUT);
+  pinMode(RED, OUTPUT);
+  pinMode(GREEN, OUTPUT);
+  pinMode(BLUE, OUTPUT);
+  randomSeed(analogRead(A0));
+  lastMoodChange = millis();
+  lastPhrase = millis();
+}
+
+void loop() {
+  // 1. Настроение падает
+  if (millis() - lastMoodChange &gt; 2000) {
+    if (mood &gt; 0) mood--;
+    lastMoodChange = millis();
+  }
+
+  // 2. Кнопка "пожалеть"
+  if (digitalRead(BUTTON) == LOW) {
+    mood = min(100, mood + 20);
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("(^_^)");
+    lcd.setCursor(0, 1);
+    lcd.print("Спасибо!");
+    tone(BUZZER, 1500, 100);
+    delay(150);
+    tone(BUZZER, 2000, 100);
+    delay(400);
+    noTone(BUZZER);
+  }
+
+  // 3. Свет влияет на настроение
+  int light = analogRead(LIGHT_PIN);
+  if (light &lt; 250) mood = max(0, mood - 1);   // темно — грустно
+  if (light &gt; 850) mood = max(0, mood - 1);   // ярко — больно
+
+  // 4. RGB по настроению
+  if (mood &gt; 70) {
+    analogWrite(RED, 0);   analogWrite(GREEN, 255); analogWrite(BLUE, 0);
+  } else if (mood &gt; 30) {
+    analogWrite(RED, 255); analogWrite(GREEN, 255); analogWrite(BLUE, 0);
+  } else {
+    analogWrite(RED, 255); analogWrite(GREEN, 0);   analogWrite(BLUE, 0);
+  }
+
+  // 5. Жалоба на LCD каждые 3 секунды
+  if (millis() - lastPhrase &gt; 3000) {
+    int idx = random(PHRASE_COUNT);
+
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print(mood &gt; 70 ? "(^_^)" : (mood &gt; 30 ? "(-_-)" : "(T_T)"));
+    lcd.setCursor(0, 1);
+    lcd.print(phrases[idx]);
+
+    // Жалобный писк
+    if (mood &lt;= 30) {
+      tone(BUZZER, 300, 300);
+    } else if (mood &lt;= 70) {
+      tone(BUZZER, 600, 150);
+    } else {
+      tone(BUZZER, 1500, 80);
+    }
+    delay(300);
+    noTone(BUZZER);
+
+    lastPhrase = millis();
+  }
+
+  delay(100);
+}
+    </div>
+
+    <div class="fact">
+        😩 <strong>ПОЧЕМУ ЭТО РАБОТАЕТ:</strong> Робот ведёт себя как живой: настроение падает, если его игнорируют; растёт, если пожалеют; жалуется на свет; издаёт жалобные звуки. Это не «настоящие эмоции», но набор правил, который выглядит как характер. В этом и есть юмор: робот «притворяется» живым.
+    </div>
+
+    <div class="fact">
+        🎭 <strong>ЧТО МОЖНО ДОБАВИТЬ:</strong>
+        <ul>
+            <li>Датчик движения — «Ты ушёл! Я обиделся!»</li>
+            <li>Датчик температуры — «Мне жарко!» / «Мне холодно!»</li>
+            <li>Сервопривод — «отвернуться» при обиде</li>
+            <li>Кнопка «покормить» — «Спасибо, вкусно!»</li>
+            <li>Несколько кнопок — «пожалеть», «поругать», «покормить»</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ============== ТАБЛИЦА КОМПОНЕНТОВ ============== -->
+<h2>📋 ШПАРГАЛКА: ЧТО КУДА</h2>
+<div class="exp">
+    <table>
+        <tr><th>Компонент</th><th>Куда подключать</th><th>Важно!</th></tr>
+        <tr><td>📟 LCD I2C</td><td>VCC→5V, GND→GND, SDA→A4, SCL→A5</td><td>Адрес 0x27 или 0x3F</td></tr>
+        <tr><td>🔊 Пищалка</td><td>+ → D8, − → GND</td><td>Работает с tone()</td></tr>
+        <tr><td>🔘 Кнопка «пожалеть»</td><td>D2 → GND</td><td>INPUT_PULLUP, нажатие = LOW</td></tr>
+        <tr><td>🌗 Фоторезистор</td><td>5V → A0 → 10кОм → GND</td><td>Делитель напряжения</td></tr>
+        <tr><td>🌈 RGB-светодиод</td><td>R→D9, G→D10, B→D11 через 220Ω</td><td>Общий катод → GND</td></tr>
+        <tr><td>📦 Корпус</td><td>—</td><td>Чтобы было кого жалеть</td></tr>
+    </table>
+</div>
+
+<!-- ============== 5 ФАКТОВ ============== -->
+<h2>🧠 5 ФАКТОВ О «НЫТЬЕ» В РОБОТОТЕХНИКЕ</h2>
+<div class="exp">
+    <div class="fact">1️⃣ <strong>Эмоциональные роботы — это наука.</strong> Аффективная инженерия (affective computing) изучает, как роботы могут выражать и распознавать эмоции. Наш нытик — простейший пример.</div>
+    <div class="fact">2️⃣ <strong>Люди привязываются к роботам.</strong> Исследования показывают: если робот «жалуется» или «просит», люди начинают к нему относиться как к живому. Это называется «антропоморфизм».</div>
+    <div class="fact">3️⃣ <strong>«Нытьё» — это обратная связь.</strong> Робот сообщает, что ему «плохо», и просит внимания. В реальных системах так делают датчики: «батарейка садится», «перегрев», «ошибка». Только у нас это смешно.</div>
+    <div class="fact">4️⃣ <strong>Конечный автомат — основа характера.</strong> Даже сложные эмоциональные роботы (Pepper, Jibo) используют состояния и переходы. Просто состояний больше, и они сложнее.</div>
+    <div class="fact">5️⃣ <strong>Юмор — это инженерия.</strong> Смешно, когда робот ведёт себя как человек в неподходящей ситуации. Наш нытик жалуется на свет и скуку — и это вызывает улыбку. Значит, инженерия сработала.</div>
+</div>
+
+<!-- ============== ЗАДАЧИ ============== -->
+<h2>📌 ЗАДАНИЯ ДЛЯ ЮНЫХ ИНЖЕНЕРОВ</h2>
+<div class="exp">
+    <div style="background: #f3e5f5; padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+        <strong style="font-size: 1.2em;">🔹 Уровень 1 (для начинающих)</strong>
+        <ul style="margin-top: 12px;">
+            <li>Сделай пищалку с «нытьём» — протяжное «ы-ы-ы»</li>
+            <li>Выведи на LCD 5 разных фраз</li>
+            <li>Добавь кнопку «пожалеть» — робот говорит «Спасибо!»</li>
+        </ul>
+    </div>
+
+    <div style="background: #fff3e0; padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+        <strong style="font-size: 1.2em;">🔸 Уровень 2 (для смелых)</strong>
+        <ul style="margin-top: 12px;">
+            <li>Добавь фоторезистор — робот жалуется на свет</li>
+            <li>Сделай шкалу настроения (0–100) с цветом RGB</li>
+            <li>Реализуй конечный автомат: HAPPY, NEUTRAL, SAD, OFFENDED</li>
+        </ul>
+    </div>
+
+    <div style="background: #c8e6c9; padding: 20px; border-radius: 12px;">
+        <strong style="font-size: 1.2em;">🔹 Уровень 3 (для будущих инженеров)</strong>
+        <ul style="margin-top: 12px;">
+            <li>Добавь датчик движения — «Ты ушёл! Я обиделся!»</li>
+            <li>Сделай сервопривод — робот «отворачивается» при обиде</li>
+            <li>Добавь несколько кнопок: «пожалеть», «поругать», «покормить»</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ============== ПРИМЕНЕНИЯ ============== -->
+<h2>🏭 ГДЕ ЭТО ВСТРЕЧАЕТСЯ В ЖИЗНИ</h2>
+<div class="exp">
+    <div class="grid">
+        <div class="card"><strong>🤖 Социальные роботы</strong><br>Pepper, Jibo, Cozmo — выражают эмоции</div>
+        <div class="card"><strong>🎮 Тамагочи</strong><br>Виртуальные питомцы, которым нужно внимание</div>
+        <div class="card"><strong>📱 Голосовые помощники</strong><br>«Я не поняла», «Повторите» — тоже нытьё</div>
+        <div class="card"><strong>🎓 Образование</strong><br>Эмоциональные роботы учат детей эмпатии</div>
+        <div class="card"><strong>🎭 Искусство</strong><br>Роботы-актёры, роботы-художники</div>
+        <div class="card"><strong>😄 Юмор</strong><br>Смешно, когда робот ведёт себя как человек</div>
+    </div>
+</div>
+
+<!-- ============== ЗАКЛЮЧЕНИЕ ============== -->
+<div style="background: linear-gradient(145deg, #263238, #0f161a); color: white; padding: 40px; border-radius: 16px; margin-top: 50px;">
+    <h2 style="background: none; color: #ce93d8; border: none; padding: 0; margin-top: 0; display: block;">📌 ВЫВОДЫ</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <div>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Что вы освоили:</p>
+            <ul style="list-style-type: none; padding-left: 0;">
+                <li style="margin-bottom: 12px;">✓ Жалобные звуки через tone()</li>
+                <li style="margin-bottom: 12px;">✓ LCD и случайные фразы</li>
+                <li style="margin-bottom: 12px;">✓ Кнопка «пожалеть» и таймер millis()</li>
+                <li style="margin-bottom: 12px;">✓ Фоторезистор и жалобы на свет</li>
+                <li style="margin-bottom: 12px;">✓ Настроение и RGB-цвет</li>
+                <li style="margin-bottom: 12px;">✓ Конечный автомат настроения</li>
+                <li style="margin-bottom: 12px;">✓ Полноценный характер робота</li>
+            </ul>
+        </div>
+        <div>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Куда двигаться дальше:</p>
+            <ul style="list-style-type: none; padding-left: 0;">
+                <li style="margin-bottom: 12px;">➡ Датчик движения и «обида»</li>
+                <li style="margin-bottom: 12px;">➡ Сервопривод и «отворачивание»</li>
+                <li style="margin-bottom: 12px;">➡ Несколько кнопок и разные реакции</li>
+                <li style="margin-bottom: 12px;">➡ Голосовой синтез (DFPlayer, MP3-модуль)</li>
+            </ul>
+        </div>
+    </div>
+   
+</div>
+
+</body>
+</html>
